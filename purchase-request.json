@@ -1,0 +1,34 @@
+{
+  "cartId": "cart-123",
+  "customerInfo": {
+    "email": "john.doe@example.com",
+    "firstName": "John",
+    "lastName": "Doe",
+    "phone": "+1-555-0123"
+  },
+  "shippingAddress": {
+    "street": "123 Main Street",
+    "city": "New York",
+    "state": "NY",
+    "zipCode": "10001",
+    "country": "USA"
+  },
+  "billingAddress": {
+    "street": "123 Main Street",
+    "city": "New York",
+    "state": "NY",
+    "zipCode": "10001",
+    "country": "USA"
+  },
+  "paymentMethod": "CREDIT_CARD",
+  "cardDetails": {
+    "cardNumber": "4111111111111111",
+    "expiryMonth": "12",
+    "expiryYear": "2025",
+    "cvv": "123",
+    "cardholderName": "John Doe"
+  },
+  "shippingOption": "standard",
+  "promoCode": "WELCOME10",
+  "notes": "Please handle with care - fragile items"
+}

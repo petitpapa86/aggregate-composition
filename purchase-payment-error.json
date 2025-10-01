@@ -1,0 +1,21 @@
+{
+  "error": "Payment processing failed",
+  "errorCode": "PAYMENT_FAILED",
+  "message": "The payment could not be processed",
+  "orderId": "ORD-2025-001-123458",
+  "status": "FAILED",
+  "paymentError": {
+    "code": "CARD_DECLINED",
+    "message": "The credit card was declined by the issuing bank",
+    "declineReason": "INSUFFICIENT_FUNDS"
+  },
+  "compensationActions": [
+    {
+      "action": "INVENTORY_RELEASED",
+      "message": "Inventory reservations have been released",
+      "timestamp": "2025-09-30T14:40:15Z"
+    }
+  ],
+  "retryable": true,
+  "timestamp": "2025-09-30T14:40:00Z"
+}

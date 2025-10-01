@@ -1,0 +1,42 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update  # Create missing tables on first run; no destructive changes
+    open-in-view: false
+    defer-datasource-initialization: true  # Ensure data.sql runs after schema creation
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        jdbc.lob.non_contextual_creation: true
+        show_sql: true
+        format_sql: true
+  sql:
+    init:
+      mode: always            # Run schema.sql on startup
+      continue-on-error: true # Ignore if schemas already exist
+  threads:
+    virtual:
+      enabled: true  # Enable virtual threads for better concurrency
+
+logging:
+  level:
+    root: INFO
+    com.servicecomposer: DEBUG
+    com.servicecomposer.sales: DEBUG
+    com.servicecomposer.marketing: DEBUG
+    com.servicecomposer.inventory: DEBUG
+    com.servicecomposer.shipping: DEBUG
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

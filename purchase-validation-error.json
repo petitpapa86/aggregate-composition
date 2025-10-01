@@ -1,0 +1,18 @@
+{
+  "error": "Order validation failed",
+  "errorCode": "VALIDATION_FAILED",
+  "message": "The order could not be processed due to validation errors",
+  "validationErrors": [
+    {
+      "field": "cardDetails.cardNumber",
+      "message": "Invalid credit card number format"
+    },
+    {
+      "field": "shippingAddress.zipCode",
+      "message": "ZIP code is required for US addresses"
+    }
+  ],
+  "orderId": "ORD-2025-001-123457",
+  "status": "FAILED",
+  "timestamp": "2025-09-30T14:35:00Z"
+}

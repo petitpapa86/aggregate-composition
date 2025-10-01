@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/src/main/java/com/servicecomposer/sales/controllers/ShoppingCartComposer.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/com/servicecomposer/sales/controllers/ShoppingCartComposer.java" />
+              <option name="originalContent" value="package com.servicecomposer.sales.controllers;&#10;&#10;import org.springframework.web.bind.annotation.*;&#10;import org.slf4j.Logger;&#10;import org.slf4j.LoggerFactory;&#10;import java.util.HashMap;&#10;import java.util.Map;&#10;&#10;@RestController&#10;@RequestMapping(&quot;/cart&quot;)&#10;public class ShoppingCartComposer {&#10;    private static final Logger logger = LoggerFactory.getLogger(ShoppingCartComposer.class);&#10;&#10;    @GetMapping(&quot;/{id}&quot;)&#10;    public Map&lt;String, Object&gt; getCart(@PathVariable String id) {&#10;        // Step 1: Get basic cart from Sales context&#10;        Map&lt;String, Object&gt; cart = new HashMap&lt;&gt;();&#10;        cart.put(&quot;cartId&quot;, id);&#10;        cart.put(&quot;prices&quot;, &quot;Basic prices from Sales context&quot;);&#10;        cart.put(&quot;_enrichmentFlags&quot;, new String[]{&quot;marketing&quot;, &quot;inventory&quot;, &quot;shipping&quot;});&#10;        logger.info(&quot;Composing cart for id: {}&quot;, id);&#10;        return cart;&#10;    }&#10;}&#10;&#10;" />
+              <option name="updatedContent" value="package com.servicecomposer.sales.controllers;&#10;&#10;import com.servicecomposer.sales.models.Cart;&#10;import com.servicecomposer.sales.services.CartService;&#10;import org.springframework.web.bind.annotation.*;&#10;import org.slf4j.Logger;&#10;import org.slf4j.LoggerFactory;&#10;import org.springframework.beans.factory.annotation.Autowired;&#10;import java.util.HashMap;&#10;import java.util.Map;&#10;&#10;@RestController&#10;@RequestMapping(&quot;/cart&quot;)&#10;public class ShoppingCartComposer {&#10;    private static final Logger logger = LoggerFactory.getLogger(ShoppingCartComposer.class);&#10;&#10;    @Autowired&#10;    private CartService cartService;&#10;&#10;    @GetMapping(&quot;/{id}&quot;)&#10;    public Map&lt;String, Object&gt; getCart(@PathVariable String id) {&#10;        Cart cart = cartService.getCartById(id);&#10;        Map&lt;String, Object&gt; response = new HashMap&lt;&gt;();&#10;        response.put(&quot;cartId&quot;, cart.getId());&#10;        response.put(&quot;items&quot;, cart.getItems());&#10;        response.put(&quot;totalPrice&quot;, cart.getTotalPrice());&#10;        response.put(&quot;_enrichmentFlags&quot;, new String[]{&quot;marketing&quot;, &quot;inventory&quot;, &quot;shipping&quot;});&#10;        logger.info(&quot;Composing cart for id: {}&quot;, id);&#10;        return response;&#10;    }&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/com/servicecomposer/sales/models/Cart.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/com/servicecomposer/sales/models/Cart.java" />
+              <option name="updatedContent" value="package com.servicecomposer.sales.models;&#10;&#10;import java.util.List;&#10;import java.util.ArrayList;&#10;&#10;public class Cart {&#10;    private String id;&#10;    private List&lt;CartItem&gt; items = new ArrayList&lt;&gt;();&#10;    private double totalPrice;&#10;&#10;    public Cart(String id) {&#10;        this.id = id;&#10;    }&#10;&#10;    public String getId() { return id; }&#10;    public List&lt;CartItem&gt; getItems() { return items; }&#10;    public double getTotalPrice() { return totalPrice; }&#10;    public void setTotalPrice(double totalPrice) { this.totalPrice = totalPrice; }&#10;    public void addItem(CartItem item) { items.add(item); }&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/src/main/java/com/servicecomposer/sales/models/CartItem.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/com/servicecomposer/sales/models/CartItem.java" />
+              <option name="updatedContent" value="package com.servicecomposer.sales.models;&#10;&#10;public class CartItem {&#10;    private String productId;&#10;    private int quantity;&#10;    private double price;&#10;&#10;    public CartItem(String productId, int quantity, double price) {&#10;        this.productId = productId;&#10;        this.quantity = quantity;&#10;        this.price = price;&#10;    }&#10;&#10;    public String getProductId() { return productId; }&#10;    public int getQuantity() { return quantity; }&#10;    public double getPrice() { return price; }&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

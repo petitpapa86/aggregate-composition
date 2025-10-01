@@ -1,0 +1,63 @@
+{
+  "cart": {
+    "id": "cart-123",
+    "items": [
+      {
+        "id": "item-1",
+        "productId": "prod-001",
+        "productName": "Wireless Headphones",
+        "quantity": 2,
+        "unitPrice": 99.99,
+        "totalPrice": 199.98,
+        "imageUrl": "https://example.com/images/headphones.jpg",
+        "availableStock": 50,
+        "isAvailable": true,
+        "isLowStock": false
+      },
+      {
+        "id": "item-2",
+        "productId": "prod-002",
+        "productName": "Bluetooth Speaker",
+        "quantity": 1,
+        "unitPrice": 49.99,
+        "totalPrice": 49.99,
+        "imageUrl": "https://example.com/images/speaker.jpg",
+        "availableStock": 25,
+        "isAvailable": true,
+        "isLowStock": true,
+        "availabilityMessage": "Low stock - only 25 left"
+      }
+    ],
+    "totalAmount": 249.97,
+    "currency": "USD",
+    "itemCount": 3,
+    "hasUnavailableItems": false,
+    "hasLowStockItems": true,
+    "canCheckout": true,
+    "shippingOptions": [
+      {
+        "id": "standard",
+        "name": "Standard Shipping",
+        "cost": 5.99,
+        "estimatedDays": 5,
+        "estimatedDelivery": "2025-10-05"
+      },
+      {
+        "id": "express",
+        "name": "Express Shipping",
+        "cost": 12.99,
+        "estimatedDays": 2,
+        "estimatedDelivery": "2025-10-02"
+      }
+    ],
+    "marketingPromotions": [
+      {
+        "id": "welcome10",
+        "name": "Welcome Discount",
+        "description": "10% off your first order",
+        "discountAmount": 24.99,
+        "type": "percentage"
+      }
+    ]
+  }
+}

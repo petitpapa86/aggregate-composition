@@ -1,0 +1,88 @@
+{
+  "orderId": "ORD-2025-001-123456",
+  "status": "COMPLETED",
+  "orderSummary": {
+    "orderId": "ORD-2025-001-123456",
+    "status": "COMPLETED",
+    "completedAt": "2025-09-30T14:30:00Z",
+    "itemCount": 3,
+    "totalAmount": 249.97,
+    "currency": "USD",
+    "subtotal": 249.97,
+    "shippingCost": 5.99,
+    "taxAmount": 18.75,
+    "discountAmount": 24.99,
+    "finalTotal": 248.72
+  },
+  "payment": {
+    "id": "pay-789",
+    "status": "COMPLETED",
+    "amount": 248.72,
+    "currency": "USD",
+    "paymentMethod": "CREDIT_CARD",
+    "lastFourDigits": "1111",
+    "transactionId": "txn_abc123def456",
+    "processedAt": "2025-09-30T14:29:45Z"
+  },
+  "shipping": {
+    "trackingNumber": "TRK123456789",
+    "carrier": "UPS",
+    "shippingMethod": "Standard Shipping",
+    "estimatedDelivery": "2025-10-05",
+    "shippingCost": 5.99,
+    "shippedAt": "2025-09-30T15:00:00Z"
+  },
+  "items": [
+    {
+      "productId": "prod-001",
+      "productName": "Wireless Headphones",
+      "quantity": 2,
+      "unitPrice": 99.99,
+      "totalPrice": 199.98,
+      "imageUrl": "https://example.com/images/headphones.jpg"
+    },
+    {
+      "productId": "prod-002",
+      "productName": "Bluetooth Speaker",
+      "quantity": 1,
+      "unitPrice": 49.99,
+      "totalPrice": 49.99,
+      "imageUrl": "https://example.com/images/speaker.jpg"
+    }
+  ],
+  "customerInfo": {
+    "email": "john.doe@example.com",
+    "firstName": "John",
+    "lastName": "Doe"
+  },
+  "appliedPromotions": [
+    {
+      "id": "welcome10",
+      "name": "Welcome Discount",
+      "description": "10% off your first order",
+      "discountAmount": 24.99
+    }
+  ],
+  "timeline": [
+    {
+      "event": "ORDER_VALIDATED",
+      "timestamp": "2025-09-30T14:28:00Z",
+      "message": "Order validation completed successfully"
+    },
+    {
+      "event": "INVENTORY_COMMITTED",
+      "timestamp": "2025-09-30T14:28:30Z",
+      "message": "Inventory reserved for all items"
+    },
+    {
+      "event": "PAYMENT_PROCESSED",
+      "timestamp": "2025-09-30T14:29:45Z",
+      "message": "Payment processed successfully"
+    },
+    {
+      "event": "ORDER_COMPLETED",
+      "timestamp": "2025-09-30T14:30:00Z",
+      "message": "Order completed and ready for fulfillment"
+    }
+  ]
+}

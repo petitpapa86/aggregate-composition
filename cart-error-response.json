@@ -1,0 +1,7 @@
+{
+  "error": "Cart not found",
+  "errorCode": "CART_NOT_FOUND",
+  "message": "The requested shopping cart could not be found",
+  "cartId": "cart-999",
+  "timestamp": "2025-09-30T14:25:00Z"
+}
